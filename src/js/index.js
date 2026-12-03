@@ -50,6 +50,29 @@ const tableauExt = window.tableau.extensions;
         return margin;
     }
 
+    // Custom hex colour classes: bg-hex-RRGGBB, border-hex-RRGGBB
+    // Accepts 3, 4, 6 or 8 hex digits (4/8 include alpha). Last one wins.
+    const hexColorProps = {
+        'bg-hex-': 'background-color',
+        'border-hex-': 'border-color'
+    };
+
+    function getHexColorsFromObjClasses(objClasses) {
+        const styles = {};
+        if (!objClasses) return styles;
+
+        objClasses.split(/\s+/).forEach((cl) => {
+            Object.entries(hexColorProps).forEach(([prefix, prop]) => {
+                if (!cl.startsWith(prefix)) return;
+                const hex = cl.slice(prefix.length);
+                if (/^([0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})$/i.test(hex)) {
+                    styles[prop] = `#${hex}`;
+                }
+            });
+        });
+        return styles;
+    }
+
     async function render(obj) {
         let objNameAndClasses = obj.name.split("|");
         //Parse the Name and Classes from the Object Name
@@ -78,6 +101,12 @@ const tableauExt = window.tableau.extensions;
         let $div = $('<div>', props);
         //Add the class to the HTML Body
         $div.addClass(objClasses);
+        //Apply custom hex colours. Use !important so they override Bootstrap's
+        //!important rules (e.g. .border sets its colour with !important)
+        const hexColors = getHexColorsFromObjClasses(objClasses);
+        Object.entries(hexColors).forEach(([prop, value]) => {
+            $div[0].style.setProperty(prop, value, 'important');
+        });
         $('body').append($div);
     }
 

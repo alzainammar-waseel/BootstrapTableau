@@ -143,6 +143,22 @@ You can make any background color a gradient simply by adding bg-gradient to you
 
 > [Tailwind Color Classes](https://tailwindcss.com/docs/background-color) 
 
+**Custom hex colours:**
+
+Use any colour by writing its hex code (without the `#`) in the class name. Accepts 3, 4, 6 or 8 digits; 4 and 8 digits include transparency.
+
+Background colour:
+> bg-hex-1e3a8a
+
+Border colour (combine with `border` to get the border itself):
+> border border-2 border-hex-ff6600
+
+Semi-transparent background (last two digits are the alpha):
+> bg-hex-1e3a8a80
+
+Custom colours work with gradients and override Bootstrap colour classes, e.g.
+> BarChart|border border-hex-cbd5e1 rounded-10 shadow bg-hex-0f766e bg-gradient
+
 **Margin classes:**
 
 In case you use padding in Tableau to position your elements in containers, you can use a margin class in TabCSS. This works similarly to "outer padding" in Tableau, whereby any border and background classes you define will respect this padding.
