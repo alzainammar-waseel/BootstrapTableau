@@ -159,11 +159,6 @@ Semi-transparent background (last two digits are the alpha):
 Custom colours work with gradients and override Bootstrap colour classes, e.g.
 > BarChart|border border-hex-cbd5e1 rounded-10 shadow bg-hex-0f766e bg-gradient
 
-**Dashboard background colour:**
-
-When loaded from your own address, Tableau Desktop may draw the extension with a solid white background, hiding the dashboard colour. Give the extension object itself a background class and it will fill the whole extension with that colour, behind every other object:
-> TabCSS|bg-hex-e5e5e5
-
 **Margin classes:**
 
 In case you use padding in Tableau to position your elements in containers, you can use a margin class in TabCSS. This works similarly to "outer padding" in Tableau, whereby any border and background classes you define will respect this padding.

@@ -107,14 +107,6 @@ const tableauExt = window.tableau.extensions;
         Object.entries(hexColors).forEach(([prop, value]) => {
             $div[0].style.setProperty(prop, value, 'important');
         });
-        //The extension's own object (e.g. "TabCSS|bg-hex-e5e5e5") becomes the
-        //page background: it fills the whole extension and goes first in the
-        //page so every other object is drawn on top of it.
-        if (obj.id === tableauExt.dashboardObjectId) {
-            $div.css({ top: 0, left: 0, width: '100%', height: '100%' });
-            $('body').prepend($div);
-            return;
-        }
         $('body').append($div);
     }
 
