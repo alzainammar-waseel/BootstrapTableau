@@ -71,7 +71,7 @@ whose `<url>` is `http://localhost:8766/main.html`. Tableau allows plain http on
   look right. It can't be fixed from the page.
 - **Blank page in a browser is normal.** Outside Tableau, `initializeAsync()` fails,
   `Broken` is logged to the console, and nothing is drawn.
-- Tableau Desktop logs are in `C:\Users\alzainam\My Tableau Repository\Logs`
+- Tableau Desktop logs are in `%USERPROFILE%\My Tableau Repository\Logs`
   (`log.txt`, `log_1.txt`).
 
 ## Deployment
