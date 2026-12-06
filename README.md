@@ -159,6 +159,9 @@ Semi-transparent background (last two digits are the alpha):
 Custom colours work with gradients and override Bootstrap colour classes, e.g.
 > BarChart|border border-hex-cbd5e1 rounded-10 shadow bg-hex-0f766e bg-gradient
 
+Card with a coloured accent bar on the left:
+> BarChart|bg-white rounded border-start border-5 border-hex-1e3a8a shadow
+
 **Margin classes:**
 
 In case you use padding in Tableau to position your elements in containers, you can use a margin class in TabCSS. This works similarly to "outer padding" in Tableau, whereby any border and background classes you define will respect this padding.
@@ -172,6 +175,34 @@ Add 10px margin vertically and 20px horizontally:
 Use different margins on each side (numbers go top-right-bottom-left according to CSS conventions):
 > margin-5-10-15-10
 
+## Hosting and deploying your own copy
+
+Tableau loads the extension from the address in `tabcss.trex`, so a modified copy has to be hosted somewhere:
+
+1. **Host the files.** Use GitHub Pages (Settings → Pages → deploy from a branch, root folder) or any internal HTTPS web server. These are plain static files. Tableau requires HTTPS, except for `http://localhost`, which is handy for testing.
+2. **Point the manifest at it.** Set `<url>` in `tabcss.trex` to your `.../main.html` address. Give it its own `id` and name, so it isn't confused with the Tableau Exchange version.
+3. **Add it in Tableau Desktop.** Drag an Extension object onto the dashboard → **Access Local Extensions** → choose your `.trex`.
+
+Every change you push to the hosted branch goes live in every dashboard that uses it. Consider serving a separate release branch and merging into it only after testing.
+
+### Tableau Server / Tableau Cloud
+
+Extensions at outside addresses only run if a site admin adds them to the safe list. In **Settings → Extensions**:
+
+- Allow users to run extensions on the site.
+- Under **Enable Specific Extensions**, add the exact URL from your `.trex`.
+- Set **Prompt user** to **No**. This hides the "allow extension" pop-up for viewers.
+- Set **Full data access** to **No**. The extension only reads object names and positions, never your data.
+
+Viewers' browsers load the page directly, so they must be able to reach the hosting address from your network.
+
+### Tableau Desktop
+
+- Authors still see the **Allow** prompt when opening the workbook. Tableau Desktop has no documented setting to trust a single extension.
+- While designing, the extension area may show a **white background** instead of your dashboard colour. This only happens on Desktop, and only when the extension is loaded from your own address. On Tableau Server it is transparent.
+
+Tableau docs: [Manage extensions in Tableau Server](https://help.tableau.com/current/server/en-us/dashboard_extensions_server.htm) · [Extension security best practices](https://help.tableau.com/current/server/en-gb/security_extensions.htm)
+
 ## Useful Links
 
 [Bootstrap 5 Documentation](https://getbootstrap.com/) Here you can find all the Bootstrap 5 Classes to style your containers
@@ -182,3 +213,5 @@ The Tableau Extension API does not expose the Outer padding of objects. For obje
 
 Tableau objects are returned in the order they are craeted, not the order they are in the hierarchy. Sometimes this causes the extension to load the backgrounds in the wrong order. To adjust for this, use the zindex classes (1-15) to ensure your containers render in the right order.
 
+
+Opening `main.html` directly in a browser shows a blank page. This is expected: the extension only draws inside a Tableau dashboard.
