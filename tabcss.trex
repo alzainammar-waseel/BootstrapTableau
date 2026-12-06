@@ -4,7 +4,7 @@
     <default-locale>en_US</default-locale>
     <name resource-id="name"/>
     <description>Extension Description</description>
-    <author name="Rody Zakovich" email="zakovichr@starschema.net" organization="Starschema" website="https://www.starschema.com/"/>
+    <author name="Ammar AlZain" email="alzainam@waseel.com" organization="Waseel" website="https://www.waseel.com/"/>
     <min-api-version>1.7</min-api-version>
     <source-location>
       <url>https://alzainammar-waseel.github.io/BootstrapTableau/main.html</url>
